@@ -1,37 +1,74 @@
 # LocalLLMBar
 
-LocalLLMBar sits in the macOS menu bar and shows how much unified memory your local models are using. See system memory pressure, copy model names and endpoints, and unload or restart models from one menu.
+[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?style=flat-square&logo=apple)](https://github.com/TaWerKa111/LocalLLMBar)
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-Unified%20Memory-black?style=flat-square&logo=apple)](https://github.com/TaWerKa111/LocalLLMBar)
+[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](https://github.com/TaWerKa111/LocalLLMBar)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 
-Requires macOS 13 or later on Apple Silicon. Built with Swift 6 and AppKit, with no third-party dependencies.
+**See which local MLX, Ollama, llama.cpp & LM Studio models are sitting in Apple Silicon Unified Memory — and unload or restart them in one click.**
 
-## Supported engines
+[Русская версия ↓](#русская-версия)
 
-| Engine | Detection | Controls |
-| --- | --- | --- |
-| Ollama | Loaded models from the local API on port 11434. Server and runner processes appear as a fallback when the API is unavailable. | Unload individual models. Restart reloads the model and restarts a recognized Homebrew service or standalone server when available. Restarting the server interrupts other models on it. |
-| MLX | MLX LM, MLX VLM, MLX Whisper, and MLX server commands. The app can query a detected server's local model endpoint when its command line omits the model. | Stop or restart server and worker processes. |
-| llama.cpp | `llama-server`, `llama-cli`, and `llama-mtmd-cli`. | Stop or restart the process. |
-| LM Studio | `llmster` and `lms daemon`. | Stop or restart the daemon process when its command is available. |
+## Why
 
-The menu bar shows the active count and RAM estimate. The dropdown shows total unified memory and system memory pressure. System usage adds active, wired, and compressor pages. Process figures use macOS physical footprints where available and fall back to RSS. Ollama reports `size_vram` (or `size` when VRAM usage is unavailable). The sum is an estimate because engines report memory differently and processes can share pages.
+A forgotten 32B MLX model or an idle Ollama session can silently hold 20+ GB of Unified Memory until macOS hits memory pressure. Hunting PIDs in Activity Monitor or `ps` just to free it breaks your flow.
 
-Choose **Refresh Now** (⌘R) or set a poll interval of 2, 5, 10, or 30 seconds. **Preferences** also controls menu-bar RAM text and launch at login.
+**LocalLLMBar** lives in your macOS menu bar, shows exactly what is loaded and how much memory each model holds, and lets you free it without touching a terminal.
 
-## Build and install
+- **Live Unified Memory telemetry** — system RAM, memory pressure (`Normal` / `Warning` / `Critical`), and per-model physical footprint (`proc_pid_rusage`)
+- **Multi-engine detection** — Ollama (`/api/ps`), MLX (`mlx_lm`, `mlx_vlm`, `mlx-whisper`), `llama-server`, and LM Studio
+- **One-click unload & restart** — unload Ollama via API or safely stop/restart local servers preserving CLI args, cwd, and environment
+- **Native Swift 6, zero bloat** — pure AppKit menu bar app (`LSUIElement`), no Electron, Launch at Login built in
 
-Install the Xcode command-line tools and select a Swift 6 toolchain. Run these commands from the repository root.
+## Build & Install
 
 ```sh
-swift test
-./build.sh
+git clone https://github.com/TaWerKa111/LocalLLMBar.git && cd LocalLLMBar
+swift test && ./build.sh
+unzip -o "build/LocalLLMBar-macOS-$(uname -m).zip" -d build/ && cp -R build/LocalLLMBar.app /Applications/
+open /Applications/LocalLLMBar.app
 ```
 
-The build produces an ad-hoc signed `build/LocalLLMBar.app` and `build/LocalLLMBar-macOS-arm64.zip`. To install, extract the archive, move **LocalLLMBar.app** into **Applications**, and open it. A downloaded ad-hoc signed copy may require approval in **System Settings → Privacy & Security**. Manage launch at login from the app or **System Settings → General → Login Items**.
+## Usage
 
-## Permissions
+1. Click the **memorychip icon** in the macOS menu bar.
+2. See **Unified Memory** usage, pressure, and every loaded model with its memory footprint.
+3. Open a model's submenu to **Unload** / **Restart** it, or **Copy Model Name** / **Copy Endpoint URL**.
+4. Enable **Preferences → Launch at Login** so LocalLLMBar keeps running automatically.
 
-LocalLLMBar runs as your account without administrator privileges. Another account's processes can appear in the menu with controls disabled. Restart requires access to the executable, arguments, and working directory. Relaunched processes run with their original environment and detached standard streams, so output no longer appears in the original terminal. Local API requests stay on IPv4 loopback.
+*Note: the build is ad-hoc signed, so a downloaded copy may need approval in **System Settings → Privacy & Security**. Restarting an Ollama server interrupts other models on it; use **Refresh Now** (⌘R) or set a 2–30 s poll interval in **Preferences**.*
 
-## License
+---
 
-MIT. See [LICENSE](LICENSE).
+## Русская версия
+
+**LocalLLMBar** живёт в строке меню macOS, показывает, какие локальные модели (MLX, Ollama, llama.cpp, LM Studio) занимают память Apple Silicon, и позволяет выгрузить или перезапустить их в один клик.
+
+### Зачем
+
+Забытая 32B-модель MLX или простаивающая сессия Ollama могут молча держать 20+ ГБ Unified Memory, пока macOS не начнёт задыхаться от нехватки памяти. Искать PID в Activity Monitor или `ps` — лишний разрыв потока.
+
+- **Живая телеметрия Unified Memory** — занятая память, давление (`Normal` / `Warning` / `Critical`) и физический footprint каждой модели (`proc_pid_rusage`)
+- **Определение всех движков** — Ollama (`/api/ps`), MLX (`mlx_lm`, `mlx_vlm`, `mlx-whisper`), `llama-server` и LM Studio
+- **Выгрузка и перезапуск в один клик** — Ollama выгружается через API, локальные серверы безопасно останавливаются и перезапускаются с сохранением аргументов, cwd и окружения
+- **Нативный Swift 6 без лишнего** — чистое AppKit-приложение в строке меню (`LSUIElement`), без Electron, с автозапуском при входе
+
+### Сборка и установка
+
+```sh
+git clone https://github.com/TaWerKa111/LocalLLMBar.git && cd LocalLLMBar
+swift test && ./build.sh
+unzip -o "build/LocalLLMBar-macOS-$(uname -m).zip" -d build/ && cp -R build/LocalLLMBar.app /Applications/
+open /Applications/LocalLLMBar.app
+```
+
+### Использование
+
+1. Нажми **значок памяти** в строке меню macOS.
+2. Посмотри занятую **Unified Memory**, давление и список загруженных моделей.
+3. В подменю модели выбери **Unload** / **Restart** или **Copy Endpoint URL**.
+4. Включи **Preferences → Launch at Login**, чтобы приложение запускалось автоматически.
+
+*Примечание: сборка подписана ad-hoc, поэтому скачанная копия может потребовать подтверждения в **Системные настройки → Конфиденциальность и безопасность**. Перезапуск сервера Ollama прерывает и остальные модели на нём; обновить вручную можно через **Refresh Now** (⌘R), интервал опроса — 2–30 с в **Preferences**.*
+
+License: MIT. See [LICENSE](LICENSE).
