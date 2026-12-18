@@ -1,8 +1,8 @@
 # LocalLLMBar
 
-[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?style=flat-square&logo=apple)](https://github.com/TaWerKa111/LocalLLMBar)
-[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-Unified%20Memory-black?style=flat-square&logo=apple)](https://github.com/TaWerKa111/LocalLLMBar)
-[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](https://github.com/TaWerKa111/LocalLLMBar)
+[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-black?style=flat-square&logo=apple)](https://github.com/dadg-tech/LocalLLMBar)
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-Unified%20Memory-black?style=flat-square&logo=apple)](https://github.com/dadg-tech/LocalLLMBar)
+[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](https://github.com/dadg-tech/LocalLLMBar)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
 
 **See which local MLX, Ollama, llama.cpp & LM Studio models are sitting in Apple Silicon Unified Memory — and unload or restart them in one click.**
