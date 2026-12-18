@@ -24,7 +24,17 @@ A forgotten 32B MLX model or an idle Ollama session can silently hold 20+ GB of 
 - **One-click unload & restart** — unload Ollama via API or safely stop/restart local servers preserving CLI args, cwd, and environment
 - **Native Swift 6, zero bloat** — pure AppKit menu bar app (`LSUIElement`), no Electron, Launch at Login built in
 
-## Build & Install
+## Install
+
+On Apple Silicon with macOS 13 or later, install with Homebrew.
+
+```sh
+brew install --cask dadg-tech/tap/localllmbar
+```
+
+You can also download the ZIP from [GitHub Release v0.1.0](https://github.com/dadg-tech/LocalLLMBar/releases/tag/v0.1.0), unzip it, and move LocalLLMBar.app to Applications.
+
+### Build from source
 
 ```sh
 git clone https://github.com/dadg-tech/LocalLLMBar.git && cd LocalLLMBar
@@ -57,7 +67,17 @@ open /Applications/LocalLLMBar.app
 - **Выгрузка и перезапуск в один клик** — Ollama выгружается через API, локальные серверы безопасно останавливаются и перезапускаются с сохранением аргументов, cwd и окружения
 - **Нативный Swift 6 без лишнего** — чистое AppKit-приложение в строке меню (`LSUIElement`), без Electron, с автозапуском при входе
 
-### Сборка и установка
+### Установка
+
+На Mac с Apple Silicon и macOS 13 или новее установите приложение через Homebrew.
+
+```sh
+brew install --cask dadg-tech/tap/localllmbar
+```
+
+Можно также скачать ZIP из [релиза v0.1.0](https://github.com/dadg-tech/LocalLLMBar/releases/tag/v0.1.0), распаковать архив и перенести LocalLLMBar.app в «Программы».
+
+#### Сборка из исходников
 
 ```sh
 git clone https://github.com/dadg-tech/LocalLLMBar.git && cd LocalLLMBar
@@ -78,6 +98,17 @@ open /Applications/LocalLLMBar.app
 License: MIT. See [LICENSE](LICENSE).
 
 ---
+
+## More from DADG Labs
+
+- [MicPin (SteadyMic)](https://github.com/TaWerKa111/MicPin) — Keep your preferred mic selected when AirPods connect
+- [handy-ru-mlx](https://github.com/dadg-tech/handy-ru-mlx) — Local Russian dictation on Apple Silicon
+- [local-kb](https://github.com/dadg-tech/local-kb) — Local knowledge base for coding agents
+- [sync-harnesses](https://github.com/dadg-tech/sync-harnesses) — Sync coding-agent rules and MCP configs
+- [Check-in MCP](https://github.com/dadg-tech/checkin-mcp) — Read-only MCP access to your Check-in garage
+- [Корзина](https://github.com/dadg-tech/vkusvill-codex-marketplace) — Grocery lists and shopping comparisons in Codex
+
+[All DADG Labs projects](https://dadg-tech.github.io)
 
 ## Support
 
