@@ -4,6 +4,10 @@
 [![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-Unified%20Memory-black?style=flat-square&logo=apple)](https://github.com/dadg-tech/LocalLLMBar)
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?style=flat-square&logo=swift&logoColor=white)](https://github.com/dadg-tech/LocalLLMBar)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+[![Discussions](https://img.shields.io/badge/GitHub-Discussions-9cff48?style=flat-square&logo=github&logoColor=black)](https://github.com/dadg-tech/LocalLLMBar/discussions)
+[![Support via Tribute](https://img.shields.io/badge/Support-Tribute-22b8ff?style=flat-square&logo=telegram&logoColor=white)](https://web.tribute.tg/d/WNc)
+
+> **Free, native & open-source — please grab it and use it!** Built for daily Apple Silicon work with zero telemetry or subscriptions. Ideas or bugs? Drop into [Discussions](https://github.com/dadg-tech/LocalLLMBar/discussions).
 
 **See which local MLX, Ollama, llama.cpp & LM Studio models are sitting in Apple Silicon Unified Memory — and unload or restart them in one click.**
 
@@ -23,7 +27,7 @@ A forgotten 32B MLX model or an idle Ollama session can silently hold 20+ GB of 
 ## Build & Install
 
 ```sh
-git clone https://github.com/TaWerKa111/LocalLLMBar.git && cd LocalLLMBar
+git clone https://github.com/dadg-tech/LocalLLMBar.git && cd LocalLLMBar
 swift test && ./build.sh
 unzip -o "build/LocalLLMBar-macOS-$(uname -m).zip" -d build/ && cp -R build/LocalLLMBar.app /Applications/
 open /Applications/LocalLLMBar.app
@@ -56,7 +60,7 @@ open /Applications/LocalLLMBar.app
 ### Сборка и установка
 
 ```sh
-git clone https://github.com/TaWerKa111/LocalLLMBar.git && cd LocalLLMBar
+git clone https://github.com/dadg-tech/LocalLLMBar.git && cd LocalLLMBar
 swift test && ./build.sh
 unzip -o "build/LocalLLMBar-macOS-$(uname -m).zip" -d build/ && cp -R build/LocalLLMBar.app /Applications/
 open /Applications/LocalLLMBar.app
@@ -72,3 +76,11 @@ open /Applications/LocalLLMBar.app
 *Примечание: сборка подписана ad-hoc, поэтому скачанная копия может потребовать подтверждения в **Системные настройки → Конфиденциальность и безопасность**. Перезапуск сервера Ollama прерывает и остальные модели на нём; обновить вручную можно через **Refresh Now** (⌘R), интервал опроса — 2–30 с в **Preferences**.*
 
 License: MIT. See [LICENSE](LICENSE).
+
+---
+
+## Support
+
+**LocalLLMBar** is free and open-source — use it freely, share it with friends on Apple Silicon, and star the repo if it helps.
+
+If it saved your RAM and a few minutes every day, you can buy me a coffee via **[Tribute](https://web.tribute.tg/d/WNc)** ([open in Telegram](https://t.me/tribute/app?startapp=dWNc)) ☕
